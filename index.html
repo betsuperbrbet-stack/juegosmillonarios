@@ -245,11 +245,104 @@ footer strong{color:#fff}
 <script>
 /* ===== CONFIGURACIÓN: editar solo este bloque ===== */
 const CONFIG = {
-  telegram: "https://t.me/suportjuegos_bot?start=6b296a8cb9ca01d3700c9149",      // enlace del grupo, ej.: https://t.me/+xxxxxxxx
-  metaPixelId: "1510345521207902"    // ID del Pixel de Meta (solo números)
+  telegram: "https://t.me/+dpZnRPcAda5jNTQx",      // enlace del grupo, ej.: https://t.me/+xxxxxxxx
+  metaPixelId: "1510345521207902",   // ID del Pixel de Meta (solo números)
+  expert: "saladejuegos",            // identificador de esta landing page
+  webhook: "https://whkn8n.meumenu2023.uk/webhook/fbclid-landingpage"
 };
 /* ================================================== */
 (() => {
+  /* ---- Parámetros de la URL ---- */
+  function getAllUrlParameters() {
+    return Object.fromEntries(new URLSearchParams(window.location.search));
+  }
+  function getUrlPadrao() {
+    return window.location.origin + window.location.pathname;
+  }
+
+  /* ---- Cookies ---- */
+  function getCookie(name) {
+    const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function setCookie(name, value, days) {
+    const exp = new Date(Date.now() + days * 864e5).toUTCString();
+    document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + exp + '; path=/; SameSite=Lax';
+  }
+
+  /* ---- Identificadores de Facebook ---- */
+  function getFacebookBrowserId() {
+    let fbp = getCookie('_fbp');
+    if (!fbp) {
+      fbp = 'fb.1.' + Date.now() + '.' + Math.floor(Math.random() * 1e10);
+      setCookie('_fbp', fbp, 90);
+    }
+    return fbp;
+  }
+  function getFacebookClickId() {
+    let fbc = getCookie('_fbc');
+    if (!fbc) {
+      const fbclid = getAllUrlParameters().fbclid;
+      if (fbclid) {
+        fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+        setCookie('_fbc', fbc, 90);
+      }
+    }
+    return fbc;
+  }
+
+  /* ---- Hash de datos sensibles (requiere HTTPS) ---- */
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  /* ---- Envío al webhook y redirección ---- */
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  async function sendDataAndRedirect(data, redirectUrl) {
+    const minimo = wait(650); // deja ver la animación
+    try {
+      const payload = Object.assign({}, data);
+      delete payload.fbclid; // ya va dentro de fbc
+
+      // teléfono y e-mail nunca salen en texto plano
+      let phone = '', email = '';
+      ['phone', 'telefone', 'telefono'].forEach(k => { phone = phone || payload[k] || ''; delete payload[k]; });
+      email = payload.email || '';
+      delete payload.email;
+      try {
+        phone = phone.replace(/\D/g, '');
+        email = email.trim().toLowerCase();
+        if (phone) payload.phone_hash = await sha256(phone);
+        if (email) payload.email_hash = await sha256(email);
+      } catch (err) { console.warn('Sin hash de datos:', err); }
+
+      payload.expert = CONFIG.expert;
+      payload['url-padrao'] = getUrlPadrao();
+      payload.fbp = getFacebookBrowserId();
+      const fbc = getFacebookClickId();
+      if (fbc) payload.fbc = fbc; else delete payload.fbc;
+
+      const envio = fetch(CONFIG.webhook, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload)
+      });
+      await Promise.race([envio, wait(1500)]); // un webhook lento no frena al usuario
+    } catch (err) {
+      console.error('Error al enviar al webhook:', err);
+    }
+    await minimo;
+    window.location.href = redirectUrl;
+  }
+
+  // guarda las cookies al llegar, mientras el fbclid está en la URL
+  getFacebookBrowserId();
+  getFacebookClickId();
+
   if (CONFIG.metaPixelId) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', CONFIG.metaPixelId);
@@ -273,17 +366,20 @@ const CONFIG = {
       setTimeout(() => el.remove(), 1100);
     }
   }
+  let enviando = false;
+  window.addEventListener('pageshow', () => { enviando = false; });
   document.querySelectorAll('.js-tg').forEach(a => {
     if (CONFIG.telegram) a.href = CONFIG.telegram;
     a.addEventListener('click', e => {
-      if (!CONFIG.telegram) { e.preventDefault(); alert('Falta configurar el enlace del grupo (CONFIG.telegram).'); return; }
-      if (window.fbq) fbq('track', 'Lead', { content_name: 'grupo_casino', content_category: a.dataset.from });
-      if (!CONFIG.telegram || e.defaultPrevented) return;
       e.preventDefault();
+      if (!CONFIG.telegram) { alert('Falta configurar el enlace del grupo (CONFIG.telegram).'); return; }
+      if (enviando) return;
+      enviando = true;
+      const redirectUrl = a.href;
+      if (window.fbq) fbq('track', 'Lead', { expert: CONFIG.expert, content_name: 'grupo_casino', content_category: a.dataset.from });
       const r = a.getBoundingClientRect();
-      const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
-      burst(x, y);
-      setTimeout(() => { location.href = a.href; }, 650);
+      burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+      sendDataAndRedirect(getAllUrlParameters(), redirectUrl).finally(() => { enviando = false; });
     });
   });
   const sticky = document.getElementById('sticky');

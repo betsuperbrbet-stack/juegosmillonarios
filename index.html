@@ -99,6 +99,16 @@ section{padding:54px 0}
 .end .cta{margin:22px auto 0}
 .end .perks{justify-content:center}
 
+.know{padding:40px 0 10px}
+.know-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.know-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 14px;display:grid;gap:4px}
+.know-card b{color:#fff;font-size:15px;font-weight:800}
+.know-card span{color:var(--soft);font-size:13px;line-height:1.35}
+.know-hot{border:2px solid var(--gold);box-shadow:0 0 22px rgba(255,201,60,.25)}
+.know-hot b{color:var(--gold)}
+.know-note{margin-top:14px;font-size:12.5px;color:var(--soft)}
+@media(min-width:860px){.know{padding:60px 0 10px}.know-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+
 .faq .wrap{max-width:760px}
 .faq h2{margin-bottom:14px}
 details{border-bottom:1px solid var(--line)}
@@ -166,6 +176,19 @@ footer strong{color:#fff}
   </div>
  </div>
 </header>
+
+<section class="know" aria-labelledby="k">
+ <div class="wrap">
+  <h2 id="k">¿Qué <em>encontrarás aquí?</em></h2>
+  <div class="know-grid">
+   <div class="know-card"><b>Análisis diarios</b><span>Repasamos los juegos cada día</span></div>
+   <div class="know-card"><b>Comunidad activa</b><span>Comparte con otros miembros</span></div>
+   <div class="know-card know-hot"><b>Señales en vivo</b><span>Avisos en tiempo real cuando el grupo comparte un juego</span></div>
+   <div class="know-card"><b>Premios y sorteos</b><span>Sorteos exclusivos para miembros</span></div>
+  </div>
+  <p class="know-note">Las señales son avisos de entretenimiento. Ningún aviso garantiza ganar. Juega solo lo que puedas perder.</p>
+ </div>
+</section>
 
 <section aria-labelledby="g">
  <div class="wrap">

@@ -71,8 +71,11 @@ section{padding:54px 0}
 .host-sec h2 em{display:block}
 .host-sec{background:linear-gradient(180deg,#2c0d45,#1b0629)}
 .host-grid{display:grid;gap:26px;align-items:end}
-.portraits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.portraits img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:20px;border:1px solid var(--line)}
+.portraits{overflow:hidden;width:100%;max-width:420px;margin:auto;border-radius:20px}
+.slides{display:flex;width:300%;animation:pasar 8s ease-in-out infinite}
+.slides img{width:33.3333%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:20px;border:1px solid var(--line)}
+@keyframes pasar{0%,40%{transform:translateX(0)}50%,90%{transform:translateX(-33.3333%)}100%{transform:translateX(-66.6666%)}}
+@media(prefers-reduced-motion:reduce){.slides{animation-timing-function:step-end}}
 .quote{margin:18px 0 20px;font-size:1.16rem;line-height:1.45}
 .does{list-style:none;display:grid;gap:12px;margin-bottom:26px}
 .does li{padding-left:30px;position:relative;color:var(--soft)}
@@ -168,10 +171,10 @@ footer strong{color:#fff}
   </div>
   <div class="scene">
    <img class="t t1" src="img/tiger.webp" width="560" height="560" alt="">
-   <img class="t t2" src="img/olympus.webp" width="560" height="560" alt="">
-   <img class="t t3" src="img/rabbit.webp" width="560" height="560" alt="">
-   <img class="t t4" src="img/bonanza.webp" width="560" height="560" alt="">
-   <img class="host" src="img/anfitrion.webp" width="885" height="816" alt="El anfitrión del grupo sonríe con su celular en la mano">
+   <img class="t t2" src="img/olympus.webp" width="420" height="420" alt="">
+   <img class="t t3" src="img/rabbit.webp" width="420" height="420" alt="">
+   <img class="t t4" src="img/bonanza.webp" width="420" height="420" alt="">
+   <img class="host" src="img/anfitrion.webp" width="720" height="664" alt="El anfitrión del grupo sonríe con su celular en la mano">
   </div>
  </div>
 </header>
@@ -194,10 +197,10 @@ footer strong{color:#fff}
   <p class="sub">Elige uno y participa.</p>
   <div class="games">
    <a class="game top js-tg" data-from="fortune_tiger" href="#"><img src="img/tiger.webp" width="560" height="560" loading="lazy" alt="Fortune Tiger"><span>Fortune Tiger <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="gates_of_olympus" href="#"><img src="img/olympus.webp" width="560" height="560" loading="lazy" alt="Gates of Olympus"><span>Olympus <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="sweet_bonanza" href="#"><img src="img/bonanza.webp" width="560" height="560" loading="lazy" alt="Sweet Bonanza"><span>Bonanza <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="aviator" href="#"><img src="img/aviator.webp" width="560" height="560" loading="lazy" alt="Aviator"><span>Aviator <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="fortune_rabbit" href="#"><img src="img/rabbit.webp" width="560" height="560" loading="lazy" alt="Fortune Rabbit"><span>Rabbit <i>Entrar →</i></span></a>
+   <a class="game js-tg" data-from="gates_of_olympus" href="#"><img src="img/olympus.webp" width="420" height="420" loading="lazy" alt="Gates of Olympus"><span>Olympus <i>Entrar →</i></span></a>
+   <a class="game js-tg" data-from="sweet_bonanza" href="#"><img src="img/bonanza.webp" width="420" height="420" loading="lazy" alt="Sweet Bonanza"><span>Bonanza <i>Entrar →</i></span></a>
+   <a class="game js-tg" data-from="aviator" href="#"><img src="img/aviator.webp" width="420" height="420" loading="lazy" alt="Aviator"><span>Aviator <i>Entrar →</i></span></a>
+   <a class="game js-tg" data-from="fortune_rabbit" href="#"><img src="img/rabbit.webp" width="420" height="420" loading="lazy" alt="Fortune Rabbit"><span>Rabbit <i>Entrar →</i></span></a>
    <a class="more js-tg" data-from="mas_juegos" href="#"><div><b>Y hay muchos juegos más</b><p>Estos son solo algunos. En el grupo descubres el resto.</p></div><i>Ver más →</i></a>
   </div>
  </div>
@@ -205,7 +208,7 @@ footer strong{color:#fff}
 
 <section class="host-sec" aria-labelledby="h">
  <div class="wrap host-grid">
-  <div class="portraits"><img src="img/anfitrion-tiger-v2.webp" width="600" height="800" loading="lazy" alt="El anfitrión del grupo muestra Fortune Tiger en su celular"><img src="img/anfitrion-zeus-v2.webp" width="600" height="800" loading="lazy" alt="El anfitrión del grupo señala una pantalla de juego"></div>
+  <div class="portraits"><div class="slides"><img src="img/anfitrion-tiger-v2.webp" width="540" height="720" loading="lazy" alt="El anfitrión del grupo muestra Fortune Tiger en su celular"><img src="img/anfitrion-zeus-v2.webp" width="540" height="720" alt="El anfitrión del grupo señala una pantalla de juego"><img src="img/anfitrion-tiger-v2.webp" width="540" height="720" loading="lazy" alt="" aria-hidden="true"></div></div>
   <div>
    <h2 id="h">No juegas solo. <em>Te doy las mejores entradas.</em></h2>
    <p class="quote">“Aquí hablamos claro: te muestro cómo funciona cada juego.”</p>
@@ -249,7 +252,7 @@ footer strong{color:#fff}
 
 <section class="end">
  <div class="wrap">
-  <div class="fan"><img src="img/aviator.webp" width="560" height="560" loading="lazy" alt=""><img src="img/tiger.webp" width="560" height="560" loading="lazy" alt=""><img src="img/olympus.webp" width="560" height="560" loading="lazy" alt=""></div>
+  <div class="fan"><img src="img/aviator.webp" width="420" height="420" loading="lazy" alt=""><img src="img/tiger.webp" width="560" height="560" loading="lazy" alt=""><img src="img/olympus.webp" width="420" height="420" loading="lazy" alt=""></div>
   <h2>La conversación está en Telegram. <em>Súmate.</em></h2>
   <a class="cta js-tg" data-from="final" href="#"><svg width="22" height="22" aria-hidden="true"><use href="#tg"/></svg>ENTRAR GRATIS AL GRUPO</a>
   <ul class="perks"><li>Gratis</li><li>Sales cuando quieras</li></ul>

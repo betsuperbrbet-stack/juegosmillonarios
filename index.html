@@ -429,5 +429,38 @@ const CONFIG = {
   ).observe(document.getElementById('main-cta'));
 })();
 </script>
+<script>
+(function () {
+  var BOTOES = 'a[href^="https://t.me/+"], a.btn-telegram';
+  function cookie(nome) {
+    var m = document.cookie.match("(?:^|; )" + nome + "=([^;]*)");
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+  var dados = new URLSearchParams(location.search);
+  dados.delete("bot");
+  var chave = "zentrix:" + dados.toString(), link = "";
+  try { link = sessionStorage.getItem(chave) || ""; } catch (e) {}
+  var botoes = Array.prototype.slice.call(document.querySelectorAll(BOTOES));
+  function aplicar() {
+    if (link) botoes.forEach(function (a) { a.href = link; });
+  }
+  aplicar();
+  document.addEventListener("click", aplicar, true);
+  if (link) return;
+  ["_fbp", "_fbc"].forEach(function (nome) {
+    if (cookie(nome)) dados.set(nome.slice(1), cookie(nome));
+  });
+  // Se falhar, o botão fica com o link que já estava na página
+  fetch("https://zentrix.coreatendimento.online/link?" + dados.toString())
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (r) {
+      if (!r || !r.link) return;
+      link = r.link;
+      try { sessionStorage.setItem(chave, link); } catch (e) {}
+      aplicar();
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>

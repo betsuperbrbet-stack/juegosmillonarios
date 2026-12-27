@@ -1,298 +1,553 @@
 <!DOCTYPE html>
-<html lang="es-419">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sala de Juegos | El grupo de casino online en Telegram</title>
-<meta name="description" content="Slots, momentos de juego y premios para los miembros en un grupo gratis de Telegram. Solo mayores de 18 años.">
-<meta name="theme-color" content="#14041f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314041f'/%3E%3Cpath d='M32 10C24 22 12 28 12 39a10 10 0 0 0 17 7l-4 9h14l-4-9a10 10 0 0 0 17-7C52 28 40 22 32 10Z' fill='%23ffc93c'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/anfitrion.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<title>Roberto te abre su canal | Mira cómo vive por dentro</title>
+<meta name="description" content="¿Trabajas todo el mes y el dinero no te alcanza? Roberto te muestra su casa, sus carros y sus noches. Entra a su canal. Solo mayores de 18 años.">
+<meta name="theme-color" content="#120813">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roberto te abre su canal | Mira cómo vive por dentro">
+<meta property="og:description" content="Trabajas todo el mes. ¿Y el dinero nunca te alcanza? Mira mi vida por dentro y entra a mi canal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120813'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ffd147'/%3E%3Cpath d='M17 33h30M32 17v30' stroke='%23120813' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/roberto-abertura.webp" imagesrcset="img/roberto-abertura-420.webp 420w,img/roberto-abertura.webp 720w" imagesizes="(max-width:899px) calc(100vw - 28px), 500px" type="image/webp" fetchpriority="high">
 <style>
-:root{--bg:#14041f;--panel:#220a35;--line:#45205f;--gold:#ffc93c;--go:#25e36b;--go-dark:#0c9c45;--text:#fff;--soft:#d3c1e2}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:400 16px/1.5 Archivo,system-ui,sans-serif;overflow-x:hidden}
+/* ============================================================
+   PROTÓTIPO MOBILE-FIRST — LANDING ROBERTO / FLUJO FTD
+   Arquivo de demonstração. Não altera o index.html original.
+   ============================================================ */
+:root{
+  --bg:#120813;
+  --bg-deep:#09040d;
+  --card:#1d0d1a;
+  --card-2:#2a1426;
+  --cream:#fff7ec;
+  --white:#ffffff;
+  --muted:#dac8d0;
+  --soft:#bca8b2;
+  --gold:#ffd147;
+  --gold-2:#f0aa1d;
+  --green:#3eea7e;
+  --green-2:#1dcb66;
+  --green-deep:#0a8e41;
+  --line:rgba(255,209,71,.22);
+  --display:"Arial Black","Segoe UI Black",Impact,"Helvetica Neue",Arial,sans-serif;
+  --body:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-width:320px;
+  overflow-x:hidden;
+  background:
+    radial-gradient(55% 24% at 93% 0%,rgba(178,23,87,.3),transparent 72%),
+    radial-gradient(55% 24% at 5% 30%,rgba(90,39,151,.18),transparent 72%),
+    var(--bg);
+  color:var(--cream);
+  font:400 16px/1.5 var(--body);
+  -webkit-font-smoothing:antialiased;
+}
 img{display:block;max-width:100%;height:auto}
-h1,h2,.brand,.cta,.game b{font-stretch:118%}
-h1{font-size:clamp(2.1rem,9.2vw,4.1rem);line-height:1;font-weight:900;text-wrap:balance;text-transform:uppercase}
-h2{font-size:clamp(1.6rem,5.6vw,2.6rem);line-height:1.08;font-weight:850;text-wrap:balance}
-em{font-style:normal;color:var(--gold)}
-.wrap{max-width:1120px;margin:auto;padding:0 18px}
+a{color:inherit}
+button,a,summary{-webkit-tap-highlight-color:rgba(255,209,71,.18)}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:12px;z-index:100;background:#fff;color:#111;padding:10px 14px;border-radius:8px}
+.skip:focus{left:12px}
+.shell{width:min(calc(100% - 28px),480px);margin-inline:auto}
+.narrow{width:min(calc(100% - 28px),720px);margin-inline:auto}
 
-.ticker{display:block;overflow:hidden;background:var(--gold);color:#2a0d00;text-decoration:none;font-weight:700;font-size:14px;line-height:22px;white-space:nowrap;padding:8px 0}
-.ticker div{display:flex;width:max-content;animation:run 26s linear infinite}
-.ticker span{padding-right:20px}
-.ticker span::before{content:"♠";margin-right:9px}
-@keyframes run{to{transform:translateX(-50%)}}
+/* ---------- HERO: uma foto real, uma dor, um botão ---------- */
+.hero{padding-top:12px}
+.topline{display:flex;align-items:center;gap:10px;padding:0 2px;margin-bottom:12px}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(255,209,71,.1)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.identity{display:flex;flex-direction:column;line-height:1;min-width:0}
+.identity strong{font-size:.88rem;font-weight:850;letter-spacing:.15em;color:#fff}
+.identity small{margin-top:5px;font-size:.69rem;font-weight:750;letter-spacing:.13em;color:var(--gold)}
+.age{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,247,234,.35);font-size:.7rem;font-weight:800;color:var(--muted)}
 
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:480px;min-height:66px;padding:12px 10px;border-radius:16px;background:linear-gradient(#4df58b,var(--go) 55%,#1fcf60);color:#04260f;text-decoration:none;font-weight:850;font-size:clamp(12.5px,4vw,18px);line-height:1.2;box-shadow:0 5px 0 var(--go-dark),0 14px 40px rgba(37,227,107,.35);transition:transform .12s,box-shadow .12s}
+.hero-card{position:relative;overflow:hidden;border-radius:28px;background:#1d0d1a;border:1px solid rgba(255,209,71,.24);box-shadow:0 26px 70px rgba(0,0,0,.52),0 0 90px rgba(253,48,105,.08)}
+.hero-photo{position:relative;height:clamp(200px,27svh,300px);margin:0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,4,12,.05) 0%,rgba(8,4,12,.08) 45%,rgba(29,13,26,.87) 86%,#1d0d1a 100%)}
+.hero-copy{position:relative;z-index:1;margin-top:-44px;padding:0 18px 19px;background:linear-gradient(180deg,rgba(29,13,26,0) 0%,#1d0d1a 23%,#1d0d1a 100%)}
+.kicker{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--gold);font-size:.67rem;line-height:1.3;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--gold);flex:none}
+h1{margin:0;color:#fff;font-family:var(--display);font-weight:900;font-size:clamp(1.62rem,7.35vw,2.3rem);line-height:1.03;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+h1 span{display:block;margin-top:3px;color:var(--gold)}
+.lead{margin:12px 0 0;color:#f3e9e2;font-size:clamp(.98rem,4.25vw,1.07rem);line-height:1.46}
+.lead strong{color:#fff;font-weight:750}
+
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:62px;padding:12px 16px;
+  border-radius:18px;border:0;
+  background:linear-gradient(180deg,#70f5a1 0%,#34ea7b 52%,#1ed267 100%);
+  color:#042a14;text-decoration:none;text-align:center;
+  font-family:var(--body);font-size:clamp(.92rem,4vw,1.05rem);line-height:1.15;font-weight:900;letter-spacing:.015em;
+  box-shadow:0 5px 0 var(--green-deep),0 14px 34px rgba(40,230,124,.27);
+  transition:transform .15s ease,filter .15s ease;
+  touch-action:manipulation;
+}
 .cta:hover{filter:brightness(1.06)}
-.cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--go-dark)}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--green-deep),0 8px 22px rgba(40,230,124,.2)}
 .cta svg{flex:none}
-a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cta .arrow{transition:transform .15s ease}
+.cta:hover .arrow{transform:translateX(3px)}
+.cta-main{margin-top:16px;animation:latido 3.6s ease-in-out infinite}
+@keyframes latido{0%,100%{box-shadow:0 5px 0 var(--green-deep),0 14px 34px rgba(40,230,124,.25),0 0 0 0 rgba(62,234,126,0)}50%{box-shadow:0 5px 0 var(--green-deep),0 14px 38px rgba(40,230,124,.36),0 0 0 7px rgba(62,234,126,.07)}}
+.micro{margin:10px auto 0;max-width:352px;color:#cebac2;font-size:.76rem;line-height:1.45;text-align:center}
+.micro strong{color:#fff;font-weight:700;white-space:nowrap}
 
-.hero{position:relative;overflow:hidden;background:radial-gradient(70% 50% at 50% 78%,#a3126f 0,transparent 70%),radial-gradient(80% 50% at 50% 0,#4a1180 0,transparent 75%),var(--bg)}
-.hero .wrap{padding-top:22px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:17px;margin-bottom:22px}
-.lead{margin:14px 0 20px;font-size:1.08rem;color:#eee4f6;max-width:480px}
-.lead strong{color:var(--gold)}
-.perks{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin-top:18px;font-size:14px;color:var(--soft)}
-.perks li::before{content:"✓";color:var(--go);font-weight:900;margin-right:6px}
-.hero .wrap>div:first-child{position:relative;z-index:1}
-.scene{position:relative;height:390px;margin:14px auto 0;max-width:520px}
-.scene .t{position:absolute;width:38%;border-radius:20px;border:3px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.5)}
-.t1{left:-3%;top:16px;transform:rotate(-10deg)}
-.t2{right:-3%;top:8px;transform:rotate(10deg)}
-.t3{left:-5%;top:190px;transform:rotate(-4deg)}
-.t4{right:-5%;top:184px;transform:rotate(5deg)}
-.scene .host{position:absolute;left:50%;bottom:0;width:min(420px,108%);max-width:none;transform:translateX(-50%);filter:drop-shadow(0 0 26px rgba(255,120,220,.45))}
-.scene::after{content:"";position:absolute;inset:auto -50vw 0;height:90px;background:linear-gradient(transparent,var(--bg))}
+.offer-peek{display:flex;align-items:center;gap:11px;margin:10px 4px 0;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(115deg,#2d1823 0%,#3a280f 100%);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.offer-peek .pct{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:66px;padding-right:10px;border-right:1px solid rgba(255,209,71,.25);line-height:1}
+.offer-peek .pct b{font-family:var(--display);font-size:1.35rem;letter-spacing:-.05em;color:var(--gold)}
+.offer-peek .pct span{margin-top:3px;font-size:.49rem;font-weight:800;letter-spacing:.11em;color:#ffe6a2}
+.offer-peek p{margin:0;color:#ffecb7;font-size:.68rem;line-height:1.34;font-weight:800;letter-spacing:.055em}
+.offer-peek p small{display:block;margin-top:3px;color:#e4d0ae;font-size:.68rem;font-weight:500;letter-spacing:0}
+.offer-peek .down{margin-left:auto;flex:none;color:var(--gold);width:20px;height:20px;opacity:.9}
 
-section{padding:54px 0}
-.sub{color:var(--soft);margin-top:10px;max-width:560px}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.game{position:relative;display:block;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);color:#fff;text-decoration:none;transition:transform .15s,border-color .15s}
-.game:hover{transform:translateY(-4px);border-color:var(--gold)}
-.game img{width:100%;aspect-ratio:1;object-fit:cover}
-.game span{display:flex;justify-content:space-between;gap:8px;padding:11px 12px;font-size:14px;font-weight:700}
-.game i{font-style:normal;color:var(--go)}
-.game.top{grid-column:1/-1}
-.game.top img{aspect-ratio:8/7;object-position:50% 85%}
+/* ---------- TIPOGRAFIA DAS SEÇÕES ---------- */
+main{display:block}
+section{padding-top:52px}
+.eyebrow{margin:0;color:var(--gold);font-size:.68rem;line-height:1.35;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+h2{margin:8px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(1.58rem,6.75vw,2.25rem);line-height:1.08;letter-spacing:-.03em;text-transform:uppercase;color:#fff;text-wrap:balance}
+h2 em{font-style:normal;color:var(--gold)}
+.section-lead{margin:12px 0 0;color:var(--muted);font-size:.98rem;line-height:1.58}
 
-.strip{overflow:hidden;padding:4px 0 34px}
-.strip-run{display:flex;width:max-content;animation:run 30s linear infinite}
-.strip-run>div{display:flex;gap:12px;padding-right:12px}
-.strip a{flex:none;width:112px}
-.strip img{width:112px;height:112px;object-fit:cover;border-radius:16px;border:2px solid var(--gold)}
+/* ---------- ESPELHO DA DOR: primeiro reconhecer, depois mostrar a prova ---------- */
+.pain{padding-top:46px}
+.pain-card{position:relative;overflow:hidden;padding:23px 18px 21px;border-radius:26px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(155deg,#2c1627 0%,#190b17 72%);box-shadow:0 20px 48px rgba(0,0,0,.24)}
+.pain-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gold),rgba(255,209,71,0) 78%)}
+.pain-lead{margin:11px 0 0;color:#f5e8e5;font-size:1.01rem;line-height:1.55}
+.pain-list{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.pain-list li{position:relative;padding-left:27px;color:#f1e2e5;font-size:.93rem;line-height:1.47}
+.pain-list li::before{content:"";position:absolute;left:3px;top:.46em;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(255,209,71,.09)}
+.pain-turn{margin:17px 0 0;padding:13px 14px;border-left:2px solid var(--gold);border-radius:0 12px 12px 0;background:rgba(255,209,71,.065);color:#fff;font-size:1rem;line-height:1.48;font-weight:700}
+.pain-turn strong{color:var(--gold);font-weight:850}
+.pain-empathy{margin:12px 0 0;color:var(--muted);font-size:.95rem;line-height:1.59}
+.pain .cta{margin-top:18px}
 
-.more{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:18px;border-radius:18px;border:2px dashed var(--gold);background:var(--panel);color:#fff;text-decoration:none}
-.more:hover{background:#2c0d45}
-.more b{font-size:1.15rem;font-weight:800;color:var(--gold)}
-.more p{color:var(--soft);font-size:15px}
-.more i{flex:none;font-style:normal;font-weight:700;color:var(--go)}
-.host-sec h2 em{display:block}
-.host-sec{background:linear-gradient(180deg,#2c0d45,#1b0629)}
-.host-grid{display:grid;gap:26px;align-items:end}
-.portraits{overflow:hidden;width:100%;max-width:420px;margin:auto;border-radius:20px}
-.slides{display:flex;width:300%;animation:pasar 8s ease-in-out infinite}
-.slides img{width:33.3333%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:20px;border:1px solid var(--line)}
-@keyframes pasar{0%,40%{transform:translateX(0)}50%,90%{transform:translateX(-33.3333%)}100%{transform:translateX(-66.6666%)}}
-@media(prefers-reduced-motion:reduce){.slides{animation-timing-function:step-end}}
-.quote{margin:18px 0 20px;font-size:1.16rem;line-height:1.45}
-.does{list-style:none;display:grid;gap:12px;margin-bottom:26px}
-.does li{padding-left:30px;position:relative;color:var(--soft)}
-.does li::before{content:"♠";position:absolute;left:0;color:var(--gold);font-size:19px;line-height:1.25}
-.does b{color:#fff}
+/* ---------- PROVA DE VIDA ---------- */
+.proof .section-lead{max-width:390px}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.photo-card{position:relative;margin:0;overflow:hidden;border-radius:20px;background:#271321;border:1px solid rgba(255,255,255,.09);box-shadow:0 14px 30px rgba(0,0,0,.28);isolation:isolate}
+.photo-card img{width:100%;height:100%;object-fit:cover}
+.photo-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 42%,rgba(9,4,12,.9) 100%);pointer-events:none}
+.photo-card figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:1px;padding:32px 11px 11px}
+.photo-card .num{font-size:.55rem;line-height:1.3;font-weight:800;letter-spacing:.17em;color:var(--gold)}
+.photo-card strong{color:#fff;font-size:.86rem;line-height:1.25;font-weight:750}
+.photo-card small{color:#e1ccd2;font-size:.69rem;line-height:1.35}
+.photo-card.wide{grid-column:1/-1}
+.photo-card.house{height:clamp(186px,27svh,248px)}
+.photo-card.house img{object-position:50% 32%}
+.photo-card.dinner,.photo-card.city{aspect-ratio:4/5.1}
+.photo-card.dinner img{object-position:50% 40%}
+.photo-card.city img{object-position:50% 33%}
+.photo-card.party{height:clamp(156px,22svh,205px)}
+.photo-card.party img{object-position:50% 38%}
+.proof .cta{margin-top:16px}
 
-.gains{display:grid;gap:0;margin-top:22px}
-.gains div{padding:20px 0;border-top:1px solid var(--line)}
-.gains h3{font-size:1.2rem;font-weight:800;color:var(--gold);margin-bottom:4px}
-.gains p{color:var(--soft)}
+/* ---------- CRENÇA / HISTÓRIA ---------- */
+.belief-card{position:relative;overflow:hidden;padding:25px 20px 23px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(150deg,#2a1427 0%,#1a0b18 72%);box-shadow:0 20px 48px rgba(0,0,0,.24)}
+.belief-card::before{content:"“";position:absolute;top:-34px;right:12px;color:rgba(255,209,71,.085);font:900 175px/1 Georgia,"Times New Roman",serif;pointer-events:none}
+.belief-card h2{position:relative}
+.belief-quote{position:relative;margin:18px 0 0;color:#fff;font-size:clamp(1.12rem,4.9vw,1.3rem);line-height:1.42;font-weight:750;letter-spacing:-.01em}
+.belief-card p:not(.eyebrow){position:relative;margin:12px 0 0;color:var(--muted);font-size:.96rem;line-height:1.61}
+.signature{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:15px;border-top:1px solid rgba(255,255,255,.1)}
+.signature img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+.signature div{display:flex;flex-direction:column;line-height:1.25}
+.signature strong{font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.signature small{font-size:.69rem;color:var(--soft);margin-top:2px}
 
-.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin:24px 0 28px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center}
-.steps li::before{content:counter(s);display:grid;place-items:center;height:48px;border-radius:50%;background:var(--gold);color:#2a0d00;font-weight:900;font-size:20px;box-shadow:inset 0 0 0 4px #2a0d00,inset 0 0 0 6px var(--gold)}
-.steps b{display:block}
-.steps span{color:var(--soft)}
+/* ---------- OFERTA FTD ---------- */
+.offer{padding-top:48px}
+.offer-card{
+  position:relative;overflow:hidden;padding:23px 18px 19px;border-radius:28px;
+  background:radial-gradient(120% 75% at 92% 0%,rgba(184,83,7,.54) 0%,rgba(61,30,25,.3) 46%,transparent 68%),linear-gradient(155deg,#301725 0%,#20101c 68%);
+  border:1px solid rgba(255,209,71,.5);
+  box-shadow:0 22px 60px rgba(0,0,0,.38),0 0 70px rgba(255,170,38,.09);
+}
+.offer-card::before{content:"";position:absolute;right:-66px;top:-66px;width:200px;height:200px;border:1px solid rgba(255,209,71,.25);border-radius:50%;box-shadow:0 0 0 24px rgba(255,209,71,.035),0 0 0 52px rgba(255,209,71,.025);pointer-events:none}
+.offer-card>*{position:relative}
+.offer-kicker{display:inline-block;margin:0;padding:6px 10px;border:1px solid rgba(255,209,71,.28);border-radius:999px;background:rgba(255,209,71,.08);color:#ffe7a5;font-size:.63rem;line-height:1.25;font-weight:800;letter-spacing:.11em}
+.offer-title{margin:13px 0 0;font-family:var(--display);font-weight:900;text-transform:uppercase;color:var(--gold);line-height:.84;letter-spacing:-.055em}
+.offer-title .big{display:block;font-size:clamp(4.3rem,20vw,6.35rem);text-shadow:0 6px 30px rgba(255,176,33,.19)}
+.offer-title .sub{display:block;margin-top:12px;font-size:clamp(1.54rem,6.8vw,2.22rem);line-height:1.02;letter-spacing:-.035em;color:#fff}
+.offer-desc{margin:17px 0 0;color:#f6ebe0;font-size:.97rem;line-height:1.54}
+.offer-desc strong{color:#fff}
+.offer-points{display:grid;gap:7px;margin:14px 0 0;padding:0;list-style:none}
+.offer-points li{display:flex;gap:8px;align-items:flex-start;color:#f1dfd4;font-size:.88rem;line-height:1.42}
+.offer-points li::before{content:"✓";flex:none;color:var(--green);font-weight:900}
+.raffle{display:flex;gap:11px;align-items:flex-start;margin-top:16px;padding:12px 12px;border:1px solid rgba(255,209,71,.24);border-radius:16px;background:rgba(16,7,16,.38)}
+.raffle .gift{flex:none;display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:rgba(255,209,71,.13);font-size:1.22rem;line-height:1}
+.raffle p{margin:0;color:#ead8d2;font-size:.79rem;line-height:1.47}
+.raffle strong{display:block;color:var(--gold);font-size:.84rem;font-weight:800;margin-bottom:2px}
+.offer .cta{margin-top:17px}
+.fineprint{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);color:#c6b0ad;font-size:.68rem;line-height:1.56}
 
-.end{text-align:center;overflow:hidden;background:radial-gradient(60% 70% at 50% 30%,#a3126f 0,transparent 75%),var(--bg)}
-.fan{display:flex;justify-content:center;margin-bottom:42px}
-.fan img{width:124px;border-radius:16px;border:3px solid var(--gold);margin:0 -14px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
-.fan img:nth-child(1){transform:rotate(-12deg) translateY(12px)}
-.fan img:nth-child(2){z-index:1}
-.fan img:nth-child(3){transform:rotate(12deg) translateY(12px)}
-.end .cta{margin:22px auto 0}
-.end .perks{justify-content:center}
+/* ---------- OBJEÇÃO FINANCEIRA ---------- */
+.money-banner{padding-left:16px;border-left:2px solid var(--gold)}
+.money-lead{margin:12px 0 0;color:#fff;font-size:1.06rem;line-height:1.5;font-weight:650}
+.money-copy{margin:10px 0 0;color:var(--muted);font-size:.96rem;line-height:1.61}
+.money-copy strong{color:var(--gold);font-weight:800}
+.money .cta{margin-top:18px}
 
-.know{padding:40px 0 10px}
-.know-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.know-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 14px;display:grid;gap:4px}
-.know-card b{color:#fff;font-size:15px;font-weight:800}
-.know-card span{color:var(--soft);font-size:13px;line-height:1.35}
-.know-hot{border:2px solid var(--gold);box-shadow:0 0 22px rgba(255,201,60,.25)}
-.know-hot b{color:var(--gold)}
-@media(min-width:860px){.know{padding:60px 0 10px}.know-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+/* ---------- PASSOS ---------- */
+.steps-list{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.steps-list li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;padding:13px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.085);background:rgba(255,255,255,.033)}
+.step-num{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#ffe07a,var(--gold-2));color:#2a1600;font-family:var(--display);font-size:1.1rem;box-shadow:inset 0 0 0 3px rgba(255,255,255,.16),0 5px 14px rgba(255,176,33,.16)}
+.steps-list strong{display:block;color:#fff;font-size:.96rem;line-height:1.3;font-weight:750}
+.steps-list p{margin:3px 0 0;color:var(--muted);font-size:.86rem;line-height:1.47}
+.steps .cta{margin-top:17px}
 
-.faq .wrap{max-width:760px}
-.faq h2{margin-bottom:14px}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;padding:18px 0;font-weight:700}
+/* ---------- FAQ ---------- */
+.faq{padding-top:48px}
+.faq-box{margin-top:16px;border-top:1px solid rgba(255,255,255,.13)}
+details{border-bottom:1px solid rgba(255,255,255,.13)}
+summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;cursor:pointer;padding:16px 0;color:#fff;font-size:.94rem;line-height:1.42;font-weight:700}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);font-size:24px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{padding-bottom:18px;color:var(--soft)}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:24px;height:24px;border:1px solid rgba(255,209,71,.35);border-radius:50%;color:var(--gold);font-size:1.05rem;line-height:1;font-weight:500}
+details[open] summary::after{content:"−";background:var(--gold);color:#2a1600;border-color:var(--gold)}
+details p{padding:0 30px 17px 0;margin:0;color:var(--muted);font-size:.89rem;line-height:1.58}
 
-footer{border-top:1px solid var(--line);padding:28px 18px 112px;text-align:center;font-size:12.5px;color:var(--soft)}
-footer p{max-width:760px;margin:0 auto 9px}
-footer strong{color:#fff}
-.age{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:850;font-size:14px;margin-bottom:12px}
+/* ---------- FECHAMENTO E RODAPÉ ---------- */
+.closing{padding-bottom:0;text-align:center}
+.closing-face{width:92px;height:92px;margin:0 auto 13px;padding:3px;border-radius:50%;background:linear-gradient(140deg,var(--gold),#9a4a19)}
+.closing-face img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.closing h2 em{display:block}
+.closing p{margin:11px auto 0;max-width:345px;color:var(--muted);font-size:.95rem;line-height:1.56}
+.closing .cta{margin-top:17px}
+.closing .micro{margin-bottom:0}
 
-.sticky{position:fixed;inset:auto 0 0;z-index:9;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:rgba(20,4,31,.94);transform:translateY(120%);visibility:hidden;transition:transform .25s,visibility .25s}
-.sticky.on{transform:none;visibility:visible}
-.sticky .cta{min-height:54px;margin:auto}
+footer{margin-top:48px;padding:28px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(5,2,8,.2),rgba(5,2,8,.55))}
+.footer-inner{text-align:center}
+.age-big{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:850;font-size:.86rem;margin-bottom:12px}
+.footer-inner strong{color:#fff;font-size:.83rem}
+.footer-inner p{max-width:420px;margin:8px auto 0;color:#cbb8bf;font-size:.75rem;line-height:1.6}
+.footer-inner .disclosure{margin-top:14px;color:#a9949e;font-size:.69rem}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 16px;margin-top:16px;font-size:.73rem}
+.footer-links a{color:var(--gold);text-underline-offset:3px}
 
-@media(min-width:860px){
- .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;padding-top:36px}
- .scene{width:100%;height:560px;margin:0}
- .scene .host{width:600px}
- .t3{top:290px}.t4{top:284px}
- .games{grid-template-columns:repeat(4,1fr);gap:14px}
- .more{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
- .game.top{grid-column:auto}
- .game.top img{aspect-ratio:1}
- .game span{font-size:13px}
- .host-grid{grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
- .gains{grid-template-columns:repeat(3,1fr);gap:32px}
- .steps{grid-template-columns:repeat(3,1fr);gap:28px}
- section{padding:80px 0}
- .fan img{width:180px}
- .sticky{display:none}
- footer{padding-bottom:36px}
+/* ---------- CTA FIXO: aparece só depois que o botão do hero sai da tela ---------- */
+.sticky{
+  position:fixed;z-index:30;left:0;right:0;bottom:0;
+  padding:22px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(18,8,19,0) 0%,rgba(18,8,19,.97) 38%,#120813 100%);
+  transform:translateY(120%);visibility:hidden;
+  transition:transform .25s ease,visibility .25s;
+}
+.sticky.is-visible{transform:none;visibility:visible}
+.sticky .shell{display:flex;align-items:center;gap:10px}
+.sticky .cta{flex:1;min-height:56px;font-size:.9rem;border-radius:16px;box-shadow:0 4px 0 var(--green-deep),0 8px 25px rgba(40,230,124,.24);animation:none}
+.sticky .sticky-age{flex:none;color:var(--muted);font-size:.67rem;font-weight:750;letter-spacing:.04em}
+
+/* ---------- DESKTOP: mesma narrativa, em duas colunas ---------- */
+@media(min-width:900px){
+  .shell{width:min(calc(100% - 56px),1080px)}
+  .narrow{width:min(calc(100% - 56px),760px)}
+  .hero{padding-top:26px}
+  .topline{width:min(calc(100% - 56px),1080px);margin:0 auto 20px}
+  .avatar{width:50px;height:50px}
+  .identity strong{font-size:.97rem}
+  .identity small{font-size:.74rem}
+  .hero-card{display:grid;grid-template-columns:.93fr 1.07fr;min-height:640px;border-radius:34px}
+  .hero-photo{height:100%;min-height:640px}
+  .hero-photo img{object-position:50% 41%}
+  .hero-copy{display:flex;flex-direction:column;justify-content:center;margin:0;padding:44px 48px 42px;background:#1d0d1a}
+  .kicker{font-size:.72rem}
+  h1{font-size:clamp(2.55rem,4vw,3.55rem);line-height:1.01}
+  .lead{max-width:470px;font-size:1.15rem;line-height:1.5;margin-top:15px}
+  .cta-main{max-width:440px;margin-top:22px}
+  .micro{max-width:400px;margin-left:0;margin-right:0;text-align:left;font-size:.79rem}
+  .offer-peek{margin-top:16px;padding:13px 16px}
+  .offer-peek p{font-size:.76rem}
+  .offer-peek p small{font-size:.74rem}
+  section{padding-top:78px}
+  .pain-card{padding:36px 40px 32px}
+  .pain-lead{font-size:1.1rem;max-width:650px}
+  .pain-list{grid-template-columns:repeat(3,1fr);gap:13px 22px;margin-top:20px}
+  .pain-list li{font-size:.94rem}
+  .pain-turn{font-size:1.12rem;max-width:660px}
+  .pain-empathy{font-size:1.01rem;max-width:660px}
+  .pain .cta{max-width:440px}
+  .proof-grid{grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+  .photo-card.house{grid-column:span 2;height:325px}
+  .photo-card.dinner,.photo-card.city{height:325px;aspect-ratio:auto}
+  .photo-card.party{height:330px}
+  .photo-card strong{font-size:1rem}
+  .photo-card small{font-size:.78rem}
+  .photo-card figcaption{padding:42px 15px 15px}
+  .photo-card .num{font-size:.62rem}
+  .belief-card{padding:44px 46px 38px}
+  .belief-quote{font-size:1.55rem;max-width:610px}
+  .belief-card p:not(.eyebrow){max-width:630px;font-size:1.04rem}
+  .offer-card{padding:40px 42px 30px;border-radius:32px}
+  .offer-title .big{font-size:7rem}
+  .offer-title .sub{font-size:2.65rem;margin-top:16px}
+  .offer-desc{max-width:720px;font-size:1.06rem}
+  .offer-points{grid-template-columns:1fr 1fr;gap:8px 20px}
+  .offer-points li{font-size:.94rem}
+  .raffle{max-width:700px;padding:14px 16px}
+  .raffle p{font-size:.86rem}
+  .raffle strong{font-size:.91rem}
+  .fineprint{font-size:.73rem;max-width:850px}
+  .money-lead{font-size:1.25rem}
+  .money-copy{font-size:1.04rem;max-width:680px}
+  .steps-list{grid-template-columns:repeat(3,1fr);gap:14px}
+  .steps-list li{display:flex;align-items:flex-start;gap:13px;padding:18px 16px;min-height:132px}
+  .step-num{width:39px;height:39px;flex:none}
+  .faq-box{max-width:760px}
+  .closing-face{width:104px;height:104px}
+  .closing p{max-width:470px;font-size:1.02rem}
+  .closing .cta{max-width:480px}
+  .footer-inner p{max-width:670px}
+  .sticky{display:none}
 }
 
-@keyframes pulso{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,227,107,.7)}70%{transform:scale(1.04);box-shadow:0 0 0 14px rgba(37,227,107,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,227,107,0)}}
-.sticky .cta{animation:pulso 1.6s ease-out infinite}
-
-.burst{position:fixed;z-index:50;pointer-events:none;font-size:26px;line-height:1;animation:voa var(--d) ease-out forwards}
-@keyframes voa{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<a class="ticker js-tg" data-from="faixa" href="#" aria-label="Entra gratis al grupo de Telegram. Solo mayores de 18 años.">
- <div aria-hidden="true"><span>Entra gratis al grupo</span><span>Slots y momentos de juego</span><span>Premios para miembros</span><span>Solo mayores de 18</span><span>Entra gratis al grupo</span><span>Slots y momentos de juego</span><span>Premios para miembros</span><span>Solo mayores de 18</span><span>Entra gratis al grupo</span><span>Slots y momentos de juego</span><span>Premios para miembros</span><span>Solo mayores de 18</span><span>Entra gratis al grupo</span><span>Slots y momentos de juego</span><span>Premios para miembros</span><span>Solo mayores de 18</span></div>
-</a>
+<a class="skip" href="#conteudo">Ir al contenido</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></symbol></svg>
+<!-- ================= HERO — primeiros 3 segundos ================= -->
+<header class="hero" id="inicio">
+  <div class="shell">
+    <div class="topline">
+      <span class="avatar"><img src="img/roberto-avatar.webp" width="44" height="44" alt="Roberto"></span>
+      <span class="identity"><strong>ROBERTO</strong><small>ACCESO A MI CANAL</small></span>
+      <span class="age" aria-label="Solo mayores de 18 años">+18</span>
+    </div>
 
-<header class="hero">
- <div class="wrap">
-  <div>
-   <div class="brand"><svg width="26" height="26" viewBox="8 8 48 48" aria-hidden="true"><path d="M32 10C24 22 12 28 12 39a10 10 0 0 0 17 7l-4 9h14l-4-9a10 10 0 0 0 17-7C52 28 40 22 32 10Z" fill="#ffc93c"/></svg>SALA DE JUEGOS</div>
-   <h1>El casino se vive mejor <em>en grupo</em></h1>
-   <p class="lead">Tus slots favoritos, los mejores momentos de juego y <strong>premios para los miembros</strong>. Todo en Telegram.</p>
-   <a class="cta js-tg" id="main-cta" data-from="topo" href="#"><svg width="22" height="22" aria-hidden="true"><use href="#tg"/></svg>ENTRAR GRATIS AL GRUPO</a>
+    <div class="hero-card">
+      <figure class="hero-photo">
+        <img src="img/roberto-abertura.webp" srcset="img/roberto-abertura-420.webp 420w, img/roberto-abertura.webp 720w" sizes="(max-width:899px) calc(100vw - 28px), 500px" width="720" height="1088" alt="Roberto, con un auto deportivo rojo de noche" fetchpriority="high" decoding="async">
+      </figure>
+      <div class="hero-copy">
+        <p class="kicker">Mi día a día real</p>
+        <h1>Trabajas todo el mes. <span>¿Y el dinero nunca te alcanza?</span></h1>
+        <p class="lead">Yo también llegué al final del mes con lo justo, viendo a otros disfrutar. Hoy vivo distinto: <strong>mi casa, mis carros, mis noches</strong>.</p>
+        <a class="cta cta-main js-entrada" id="heroCta" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="hero">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+          <span>QUIERO ENTRAR A MI CANAL</span>
+          <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="micro">Se abre Telegram. Para desbloquear mi canal, te pediré crear tu cuenta. <strong>Solo mayores de 18 años.</strong></p>
+      </div>
+    </div>
+
+    <!-- prévia honesta da oferta: reforça valor, mas não compete como segundo botão -->
+    <div class="offer-peek" aria-label="Bono del 100% en tu primer depósito mínimo y participación en el sorteo de regalos">
+      <span class="pct"><b>100%</b><span>DE BONO</span></span>
+      <p>EN TU PRIMER DEPÓSITO MÍNIMO<small>+ participación en el sorteo de regalos</small></p>
+      <svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
   </div>
-  <div class="scene">
-   <img class="t t1" src="img/tiger.webp" width="560" height="560" alt="">
-   <img class="t t2" src="img/olympus.webp" width="420" height="420" alt="">
-   <img class="t t3" src="img/rabbit.webp" width="420" height="420" alt="">
-   <img class="t t4" src="img/bonanza.webp" width="420" height="420" alt="">
-   <img class="host" src="img/anfitrion.webp" width="720" height="664" alt="El anfitrión del grupo sonríe con su celular en la mano">
-  </div>
- </div>
 </header>
 
-<section class="know" aria-labelledby="k">
- <div class="wrap">
-  <h2 id="k">¿Qué <em>encontrarás aquí?</em></h2>
-  <div class="know-grid">
-   <div class="know-card"><b>Análisis diarios</b><span>Repasamos los juegos cada día</span></div>
-   <div class="know-card"><b>Comunidad activa</b><span>Comparte con otros miembros</span></div>
-   <div class="know-card know-hot"><b>Señales en vivo</b><span>Avisos en tiempo real cuando el grupo comparte un juego</span></div>
-   <div class="know-card"><b>Premios y sorteos</b><span>Sorteos exclusivos para miembros</span></div>
-  </div>
- </div>
-</section>
+<main id="conteudo">
+  <!-- ================= ESPELHO DA DOR ================= -->
+  <section class="pain" aria-labelledby="dolor-titulo">
+    <div class="narrow">
+      <div class="pain-card">
+        <p class="eyebrow">¿Te suena familiar?</p>
+        <h2 id="dolor-titulo">No es que no te esfuerces. <em>Es que así nada cambia.</em></h2>
+        <p class="pain-lead">Trabajas, pagas, organizas… y llegas al final del mes con la sensación de que solo estás sobreviviendo.</p>
+        <ul class="pain-list">
+          <li>Llega el dinero y ya tiene destino: cuentas, deudas y pendientes.</li>
+          <li>Ves a otros disfrutar y te preguntas por qué a ti no te alcanza.</li>
+          <li>Quieres cambiar, pero “luego” nunca llega.</li>
+        </ul>
+        <p class="pain-turn"><strong>No te falta capacidad. Te falta una decisión distinta.</strong></p>
+        <p class="pain-empathy">Yo también estuve ahí. No te muestro mi vida para hacerte sentir menos: te la muestro para que veas que otra vida es posible.</p>
+        <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="dolor">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+          <span>QUIERO ENTRAR A MI CANAL</span>
+          <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
 
-<section aria-labelledby="g">
- <div class="wrap">
-  <h2 id="g">¿Cuál es <em>tu juego</em>?</h2>
-  <p class="sub">Elige uno y participa.</p>
-  <div class="games">
-   <a class="game top js-tg" data-from="fortune_tiger" href="#"><img src="img/tiger.webp" width="560" height="560" loading="lazy" alt="Fortune Tiger"><span>Fortune Tiger <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="gates_of_olympus" href="#"><img src="img/olympus.webp" width="420" height="420" loading="lazy" alt="Gates of Olympus"><span>Olympus <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="sweet_bonanza" href="#"><img src="img/bonanza.webp" width="420" height="420" loading="lazy" alt="Sweet Bonanza"><span>Bonanza <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="aviator" href="#"><img src="img/aviator-v2.webp" width="420" height="420" loading="lazy" alt="Aviator"><span>Aviator <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="fortune_rabbit" href="#"><img src="img/rabbit.webp" width="420" height="420" loading="lazy" alt="Fortune Rabbit"><span>Rabbit <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="fortune_garuda" href="#"><img src="img/garuda.webp" width="340" height="340" loading="lazy" alt="Fortune Garuda 1000"><span>Garuda <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="pinata_wins" href="#"><img src="img/pinata.webp" width="340" height="340" loading="lazy" alt="Piñata Wins"><span>Piñata <i>Entrar →</i></span></a>
-   <a class="game js-tg" data-from="oink_oink_oink" href="#"><img src="img/oink.webp" width="420" height="420" loading="lazy" alt="Oink Oink Oink"><span>Oink <i>Entrar →</i></span></a>
-   <a class="more js-tg" data-from="mas_juegos" href="#"><div><b>Y hay muchos juegos más</b><p>Estos son solo algunos. En el grupo descubres el resto.</p></div><i>Ver más →</i></a>
-  </div>
- </div>
-</section>
+  <!-- ================= PROVA DE VIDA ================= -->
+  <section class="proof" aria-labelledby="prova-titulo">
+    <div class="shell">
+      <p class="eyebrow">Lo que hay detrás de mi canal</p>
+      <h2 id="prova-titulo">No te lo cuento. <em>Te lo muestro.</em></h2>
+      <p class="section-lead">No te muestro esto para que te sientas menos. Te lo muestro para que veas que otra vida es posible. Esto es lo que te abro en mi canal.</p>
 
-<section class="host-sec" aria-labelledby="h">
- <div class="wrap host-grid">
-  <div class="portraits"><div class="slides"><img src="img/anfitrion-tiger-v2.webp" width="540" height="720" loading="lazy" alt="El anfitrión del grupo muestra Fortune Tiger en su celular"><img src="img/anfitrion-zeus-v2.webp" width="540" height="720" alt="El anfitrión del grupo señala una pantalla de juego"><img src="img/anfitrion-tiger-v2.webp" width="540" height="720" loading="lazy" alt="" aria-hidden="true"></div></div>
-  <div>
-   <h2 id="h">No juegas solo. <em>Te doy las mejores entradas.</em></h2>
-   <p class="quote">“Aquí hablamos claro: te muestro cómo funciona cada juego.”</p>
-   <ul class="does">
-    <li><b>Te explico los juegos</b> antes de que pongas un peso.</li>
-    <li><b>Comparto momentos de juego</b> directo en el grupo.</li>
-    <li><b>Anuncio los premios</b> y las reglas para participar.</li>
-   </ul>
-   <a class="cta js-tg" data-from="anfitrion" href="#"><svg width="22" height="22" aria-hidden="true"><use href="#tg"/></svg>QUIERO ENTRAR AL GRUPO</a>
-  </div>
- </div>
-</section>
+      <div class="proof-grid">
+        <figure class="photo-card wide house">
+          <img src="img/roberto-com-cachorro.webp" width="720" height="901" loading="lazy" decoding="async" alt="Roberto abrazando a su perro en el jardín de su casa">
+          <figcaption><span class="num">01 · MI CASA</span><strong>Tiempo para lo que de verdad importa.</strong><small>Mi casa, mi perro, mi ritmo.</small></figcaption>
+        </figure>
+        <figure class="photo-card dinner">
+          <img src="img/roberto-jantar.webp" width="720" height="819" loading="lazy" decoding="async" alt="Roberto en una cena con luz de vela">
+          <figcaption><span class="num">02 · MIS NOCHES</span><strong>Mis noches también son mías.</strong><small>Sin culpa. Sin filtro.</small></figcaption>
+        </figure>
+        <figure class="photo-card city">
+          <img src="img/roberto-skyline.webp" width="720" height="1288" loading="lazy" decoding="async" alt="Roberto junto a un auto negro con la ciudad de fondo">
+          <figcaption><span class="num">03 · MIS CARROS</span><strong>No llegaron por suerte.</strong><small>Llegaron después de decidir distinto.</small></figcaption>
+        </figure>
+        <figure class="photo-card wide party">
+          <img src="img/roberto-festa.webp" width="720" height="965" loading="lazy" decoding="async" alt="Roberto celebrando con amigos en una fiesta">
+          <figcaption><span class="num">04 · MI GENTE</span><strong>Disfrutar sin pensar en lo que falta.</strong><small>Mi día a día, directo desde mi canal.</small></figcaption>
+        </figure>
+      </div>
 
-<section aria-labelledby="w">
- <div class="wrap">
-  <h2 id="w">Lo que te llevas al entrar</h2>
-  <div class="gains">
-   <div><h3>Momentos de juego</h3><p>Los giros y vuelos que dan de qué hablar, en tu celular.</p></div>
-   <div><h3>Gente que juega lo mismo</h3><p>Pregunta, opina y comenta con quienes conocen tus slots.</p></div>
-   <div><h3>Premios para miembros</h3><p>Se anuncian en el grupo, siempre con sus reglas a la vista.</p></div>
-   <div><h3>Señales de horarios</h3><p>Te avisamos de los horarios de juego y cuándo el grupo está en vivo.</p></div>
-   <div><h3>Momentos de entrada</h3><p>Te avisamos cuándo entrar a jugar, en qué momento de la sesión estamos y qué viene después.</p></div>
-   <div><h3>Sorteos, premios y ganancias</h3><p>Premios y sorteos para los miembros, con sus reglas publicadas. Mucha diversión y ganancias compartidas en el grupo.</p></div>
-  </div>
-  <p class="sub">Juega solo lo que puedas perder. Si deja de ser divertido, detente.</p>
- </div>
-</section>
+      <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="prueba">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+        <span>QUIERO ENTRAR A MI CANAL</span>
+        <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
 
-<div class="strip" aria-label="Juegos">
- <div class="strip-run">
-  <div><a class="js-tg" data-from="faja_tiger" href="#"><img src="img/tiger.webp" width="112" height="112" loading="lazy" alt="Fortune Tiger"></a><a class="js-tg" data-from="faja_olympus" href="#"><img src="img/olympus.webp" width="112" height="112" loading="lazy" alt="Gates of Olympus"></a><a class="js-tg" data-from="faja_bonanza" href="#"><img src="img/bonanza.webp" width="112" height="112" loading="lazy" alt="Sweet Bonanza"></a><a class="js-tg" data-from="faja_aviator" href="#"><img src="img/aviator-v2.webp" width="112" height="112" loading="lazy" alt="Aviator"></a><a class="js-tg" data-from="faja_rabbit" href="#"><img src="img/rabbit.webp" width="112" height="112" loading="lazy" alt="Fortune Rabbit"></a><a class="js-tg" data-from="faja_garuda" href="#"><img src="img/garuda.webp" width="112" height="112" loading="lazy" alt="Fortune Garuda 1000"></a><a class="js-tg" data-from="faja_pinata" href="#"><img src="img/pinata.webp" width="112" height="112" loading="lazy" alt="Piñata Wins"></a><a class="js-tg" data-from="faja_oink" href="#"><img src="img/oink.webp" width="112" height="112" loading="lazy" alt="Oink Oink Oink"></a></div>
-  <div aria-hidden="true"><a class="js-tg" data-from="faja_tiger" href="#" tabindex="-1"><img src="img/tiger.webp" width="112" height="112" loading="lazy" alt=""></a><a class="js-tg" data-from="faja_olympus" href="#" tabindex="-1"><img src="img/olympus.webp" width="112" height="112" loading="lazy" alt=""></a><a class="js-tg" data-from="faja_bonanza" href="#" tabindex="-1"><img src="img/bonanza.webp" width="112" height="112" loading="lazy" alt=""></a><a class="js-tg" data-from="faja_aviator" href="#" tabindex="-1"><img src="img/aviator-v2.webp" width="112" height="112" loading="lazy" alt=""></a><a class="js-tg" data-from="faja_rabbit" href="#" tabindex="-1"><img src="img/rabbit.webp" width="112" height="112" loading="lazy" alt=""></a><a class="js-tg" data-from="faja_garuda" href="#" tabindex="-1"><img src="img/garuda.webp" width="112" height="112" loading="lazy" alt=""></a><a class="js-tg" data-from="faja_pinata" href="#" tabindex="-1"><img src="img/pinata.webp" width="112" height="112" loading="lazy" alt=""></a><a class="js-tg" data-from="faja_oink" href="#" tabindex="-1"><img src="img/oink.webp" width="112" height="112" loading="lazy" alt=""></a></div>
- </div>
-</div>
+  <!-- ================= CRENÇA / HISTÓRIA ================= -->
+  <section class="belief" aria-labelledby="crenca-titulo">
+    <div class="narrow">
+      <div class="belief-card">
+        <p class="eyebrow">La diferencia no fue la suerte</p>
+        <h2 id="crenca-titulo">No es suerte. <em>Es decisión.</em></h2>
+        <p class="belief-quote">“La vida que quieres no cambia si sigues haciendo lo mismo.”</p>
+        <p>Yo viví con el dinero justo, con la preocupación de que no alcanzara y mirando cómo otros disfrutaban. Lo que cambió no fue mi suerte: fue mi decisión. Hoy te abro mi día a día real en mi canal para mostrarte cómo construí lo que tengo.</p>
+        <p>Si quieres verlo por dentro, entra. Para desbloquear mi canal, crea tu cuenta.</p>
+        <div class="signature"><img src="img/roberto-avatar.webp" width="38" height="38" alt="" loading="lazy"><div><strong>Roberto</strong><small>Te muestro cómo vivo por dentro.</small></div></div>
+      </div>
+    </div>
+  </section>
 
-<section class="host-sec" aria-labelledby="s">
- <div class="wrap">
-  <h2 id="s">Estás a <em>un toque</em> de entrar</h2>
-  <ol class="steps">
-   <li><div><b>Toca el botón verde</b><span>Se abre Telegram.</span></div></li>
-   <li><div><b>Únete al grupo</b><span>Es gratis y sales cuando quieras.</span></div></li>
-   <li><div><b>Saluda y participa</b><span>Cuenta cuál es tu juego.</span></div></li>
-  </ol>
-  <a class="cta js-tg" data-from="passos" href="#"><svg width="22" height="22" aria-hidden="true"><use href="#tg"/></svg>ABRIR EN TELEGRAM</a>
- </div>
-</section>
+  <!-- ================= OFERTA FTD ================= -->
+  <section class="offer" id="oferta" aria-labelledby="oferta-titulo">
+    <div class="shell">
+      <div class="offer-card">
+        <p class="offer-kicker">SOLO EN TU PRIMER DEPÓSITO</p>
+        <h2 class="offer-title" id="oferta-titulo"><span class="big">100%</span><span class="sub">de bono en tu depósito mínimo.</span></h2>
+        <p class="offer-desc">Tu primer depósito mínimo vale <strong>DOBLE</strong>: recibes <strong>100% de bono</strong>, acreditado automáticamente. No necesitas ganar para recibirlo.</p>
+        <ul class="offer-points">
+          <li>Se acredita automáticamente.</li>
+          <li>Es solo en tu primer depósito mínimo.</li>
+        </ul>
 
+        <div class="raffle">
+          <span class="gift" aria-hidden="true">🎁</span>
+          <p><strong>Además, entras al sorteo de regalos.</strong>Participan quienes hayan creado su cuenta y hecho su primer depósito.</p>
+        </div>
 
-<section class="end">
- <div class="wrap">
-  <div class="fan"><img src="img/aviator-v2.webp" width="420" height="420" loading="lazy" alt=""><img src="img/tiger.webp" width="560" height="560" loading="lazy" alt=""><img src="img/olympus.webp" width="420" height="420" loading="lazy" alt=""></div>
-  <h2>La conversación está en Telegram. <em>Súmate.</em></h2>
-  <a class="cta js-tg" data-from="final" href="#"><svg width="22" height="22" aria-hidden="true"><use href="#tg"/></svg>ENTRAR GRATIS AL GRUPO</a>
-  <ul class="perks"><li>Gratis</li><li>Sales cuando quieras</li></ul>
- </div>
-</section>
+        <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="oferta">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+          <span>QUIERO ENTRAR A MI CANAL</span>
+          <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="fineprint">El bono es una ventaja, no una garantía de ganancias. Crédito automático al hacer el primer depósito mínimo. Sorteo únicamente para quienes hayan creado su cuenta y hecho su primer depósito. Términos y condiciones del operador aplican. Juega solo dinero que puedas perder. Prohibido para menores de 18 años.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OBJEÇÃO FINANCEIRA / MEDO ================= -->
+  <section class="money" aria-labelledby="dinero-titulo">
+    <div class="narrow">
+      <div class="money-banner">
+        <p class="eyebrow">Lo que quizás estés pensando</p>
+        <h2 id="dinero-titulo">¿No te sobra <em>dinero?</em></h2>
+      </div>
+      <p class="money-lead">No necesitas una fortuna para empezar: con el depósito mínimo recibes 100% de bono.</p>
+      <p class="money-copy"><strong>Es una ventaja, no una garantía.</strong> Lo que te falta no es dinero: es decidir. Y si hoy no es tu momento, no pasa nada. Juega solo lo que puedas perder.</p>
+      <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="objecion_dinero">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+        <span>QUIERO ENTRAR A MI CANAL</span>
+        <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= COMO FUNCIONA ================= -->
+  <section class="steps" aria-labelledby="passos-titulo">
+    <div class="narrow">
+      <p class="eyebrow">Así de simple</p>
+      <h2 id="passos-titulo">Tres pasos. <em>Sin vueltas.</em></h2>
+      <ol class="steps-list">
+        <li><span class="step-num">1</span><div><strong>Toca el botón.</strong><p>Se abre Telegram.</p></div></li>
+        <li><span class="step-num">2</span><div><strong>Toca Iniciar.</strong><p>Sigue las indicaciones de Roberto.</p></div></li>
+        <li><span class="step-num">3</span><div><strong>Crea tu cuenta.</strong><p>Al crearla, te abro mi canal y te muestro cómo activar tu bono.</p></div></li>
+      </ol>
+      <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="passos">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+        <span>QUIERO ENTRAR A MI CANAL</span>
+        <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" aria-labelledby="faq-titulo">
+    <div class="narrow">
+      <p class="eyebrow">Antes de entrar</p>
+      <h2 id="faq-titulo">Tus dudas, <em>respondidas.</em></h2>
+      <div class="faq-box">
+        <details name="faq"><summary>¿Qué pasa cuando toco el botón?</summary><p>Se abre Telegram. Toca Iniciar y sigue la conversación. Roberto te muestra el acceso a su canal y te explica cómo desbloquearlo.</p></details>
+        <details name="faq"><summary>¿El canal es gratis?</summary><p>Para desbloquear mi canal necesitas crear tu cuenta. Al crearla te abro el acceso. El bono aplica en tu primer depósito mínimo y está sujeto a los términos del operador.</p></details>
+        <details name="faq"><summary>¿El bono garantiza ganancias?</summary><p>No. Es una ventaja, no una garantía de ganancias. Juega solo dinero que puedas perder.</p></details>
+        <details name="faq"><summary>¿Quién entra al sorteo de regalos?</summary><p>Quienes hayan creado su cuenta y hecho su primer depósito.</p></details>
+        <details name="faq"><summary>¿Puedo entrar si ya tengo mi cuenta?</summary><p>Sí. Al iniciar la conversación, indícalo para que Roberto te muestre el siguiente paso.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FECHAMENTO ================= -->
+  <section class="closing" aria-labelledby="final-titulo">
+    <div class="narrow">
+      <div class="closing-face"><img src="img/roberto-avatar.webp" width="92" height="92" loading="lazy" alt="Roberto"></div>
+      <h2 id="final-titulo">La vida que quieres <em>empieza con una decisión.</em></h2>
+      <p>Yo te muestro mi día a día real. Tú decides si quieres verlo por dentro.</p>
+      <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="final">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+        <span>QUIERO ENTRAR A MI CANAL</span>
+        <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="micro">Se abre Telegram. Solo mayores de 18 años.</p>
+    </div>
+  </section>
+</main>
 
 <footer>
- <div class="age">18+</div>
- <p><strong>Juega con responsabilidad. Prohibido para menores de 18 años.</strong></p>
+  <div class="narrow footer-inner">
+    <span class="age-big">18+</span>
+    <strong>Juega con responsabilidad.</strong>
+    <p>Prohibido para menores de 18 años. El bono es una ventaja, no una garantía de ganancias. Crédito automático al hacer el primer depósito mínimo. Sorteo únicamente para quienes hayan creado su cuenta y hecho su primer depósito. Términos y condiciones del operador aplican. Juega solo dinero que puedas perder.</p>
+    <p class="disclosure">Divulgación: este contenido incluye enlaces de afiliado y Roberto puede recibir una comisión.</p>
+    <nav class="footer-links" aria-label="Enlaces del sitio"><a href="#inicio">Inicio</a><a href="#oferta">Bono del 100%</a><a href="#faq-titulo">Preguntas frecuentes</a></nav>
+  </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="cta js-tg" data-from="fixo" href="#"><svg width="22" height="22" aria-hidden="true"><use href="#tg"/></svg>ENTRAR GRATIS AL GRUPO</a></div>
+<!-- CTA fixo: só aparece quando o botão principal já saiu da tela -->
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="shell">
+    <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="fixo" tabindex="-1">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+      <span>QUIERO ENTRAR A MI CANAL</span>
+    </a>
+    <span class="sticky-age">+18</span>
+  </div>
+</div>
 
 <script>
 /* ===== CONFIGURACIÓN: editar solo este bloque ===== */
 const CONFIG = {
-  telegram: "https://t.me/+lM7jtJzOi20zNjZh",      // enlace del grupo, ej.: https://t.me/+xxxxxxxx
-  metaPixelId: "1510345521207902",   // ID del Pixel de Meta (solo números)
-  expert: "saladejuegos",            // identificador de esta landing page
+  telegram: "https://t.me/+lM7jtJzOi20zNjZh",      // enlace existente del canal; zentrix puede sobrescribirlo
+  metaPixelId: "1510345521207902",                // ID del Pixel de Meta (el mismo de la landing anterior)
+  expert: "saladejuegos",                         // identificador de esta landing page
   webhook: "https://whkn8n.meumenu2023.uk/webhook/fbclid-landingpage"
 };
 /* ================================================== */
 (() => {
+  "use strict";
+
   /* ---- Parámetros de la URL ---- */
   function getAllUrlParameters() {
     return Object.fromEntries(new URLSearchParams(window.location.search));
@@ -301,7 +556,7 @@ const CONFIG = {
     return window.location.origin + window.location.pathname;
   }
 
-  /* ---- Cookies ---- */
+  /* ---- Cookies de atribución ---- */
   function getCookie(name) {
     const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
     return m ? decodeURIComponent(m[1]) : '';
@@ -310,8 +565,6 @@ const CONFIG = {
     const exp = new Date(Date.now() + days * 864e5).toUTCString();
     document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + exp + '; path=/; SameSite=Lax';
   }
-
-  /* ---- Identificadores de Facebook ---- */
   function getFacebookBrowserId() {
     let fbp = getCookie('_fbp');
     if (!fbp) {
@@ -332,106 +585,82 @@ const CONFIG = {
     return fbc;
   }
 
-  /* ---- Hash de datos sensibles (requiere HTTPS) ---- */
-  async function sha256(text) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+  // guarda las cookies al llegar, mientras el fbclid está en la URL
+  getFacebookBrowserId();
+  getFacebookClickId();
+
+  /* ---- Meta Pixel: el mismo ID y el mismo evento Lead de la página anterior ---- */
+  if (CONFIG.metaPixelId) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.metaPixelId);
+    fbq('track', 'PageView');
   }
 
-  /* ---- Envío al webhook y redirección ---- */
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-
-  async function sendDataAndRedirect(data, redirectUrl) {
-    const minimo = wait(650); // deja ver la animación
+  /* ---- Telemetria sem bloquear a abertura do Telegram ----
+     Antes: preventDefault + espera mínima de 650 ms + webhook de até 1,5 s.
+     Agora: o navegador segue o <a> imediatamente; o envio é assíncrono.
+     Campos de contato, se aparecerem na URL, nunca são enviados em texto puro. */
+  function sendTelemetry() {
+    if (!CONFIG.webhook) return;
     try {
-      const payload = Object.assign({}, data);
-      delete payload.fbclid; // ya va dentro de fbc
-
-      // teléfono y e-mail nunca salen en texto plano
-      let phone = '', email = '';
-      ['phone', 'telefone', 'telefono'].forEach(k => { phone = phone || payload[k] || ''; delete payload[k]; });
-      email = payload.email || '';
-      delete payload.email;
-      try {
-        phone = phone.replace(/\D/g, '');
-        email = email.trim().toLowerCase();
-        if (phone) payload.phone_hash = await sha256(phone);
-        if (email) payload.email_hash = await sha256(email);
-      } catch (err) { console.warn('Sin hash de datos:', err); }
-
+      const payload = Object.assign({}, getAllUrlParameters());
+      delete payload.fbclid; // já vai em fbc
+      ['phone', 'telefone', 'telefono', 'email'].forEach(k => delete payload[k]);
       payload.expert = CONFIG.expert;
       payload['url-padrao'] = getUrlPadrao();
       payload.fbp = getFacebookBrowserId();
       const fbc = getFacebookClickId();
       if (fbc) payload.fbc = fbc; else delete payload.fbc;
 
-      const envio = fetch(CONFIG.webhook, {
-        method: 'POST',
-        mode: 'no-cors',
-        keepalive: true,
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-        body: JSON.stringify(payload)
-      });
-      await Promise.race([envio, wait(1500)]); // un webhook lento no frena al usuario
+      const body = JSON.stringify(payload);
+      const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+      if (navigator.sendBeacon && navigator.sendBeacon(CONFIG.webhook, blob)) return;
+
+      fetch(CONFIG.webhook, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body
+      }).catch(() => {});
     } catch (err) {
       console.error('Error al enviar al webhook:', err);
     }
-    await minimo;
-    window.location.href = redirectUrl;
   }
 
-  // guarda las cookies al llegar, mientras el fbclid está en la URL
-  getFacebookBrowserId();
-  getFacebookClickId();
-
-  if (CONFIG.metaPixelId) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', CONFIG.metaPixelId);
-    fbq('track', 'PageView');
-  }
-  function burst(x, y) {
-    const items = ['💰','💵','🪙','💸','🤑','💰','🪙','💵'];
-    for (let i = 0; i < 22; i++) {
-      const el = document.createElement('span');
-      el.className = 'burst';
-      el.textContent = items[i % items.length];
-      const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
-      const dist = 90 + Math.random() * 150;
-      el.style.left = x + 'px';
-      el.style.top = y + 'px';
-      el.style.setProperty('--x', (Math.cos(ang) * dist).toFixed(0) + 'px');
-      el.style.setProperty('--y', (Math.sin(ang) * dist - 40).toFixed(0) + 'px');
-      el.style.setProperty('--r', ((Math.random() - 0.5) * 540).toFixed(0) + 'deg');
-      el.style.setProperty('--d', (0.6 + Math.random() * 0.4).toFixed(2) + 's');
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1100);
-    }
-  }
-  let enviando = false;
-  window.addEventListener('pageshow', () => { enviando = false; });
-  document.querySelectorAll('.js-tg').forEach(a => {
+  /* ---- Todos os CTAs usam o mesmo link e o mesmo evento ---- */
+  document.querySelectorAll('.js-entrada').forEach(a => {
     if (CONFIG.telegram) a.href = CONFIG.telegram;
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      if (!CONFIG.telegram) { alert('Falta configurar el enlace del grupo (CONFIG.telegram).'); return; }
-      if (enviando) return;
-      enviando = true;
-      const redirectUrl = a.href;
-      if (window.fbq) fbq('track', 'Lead', { expert: CONFIG.expert, content_name: 'grupo_casino', content_category: a.dataset.from });
-      const r = a.getBoundingClientRect();
-      burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
-      sendDataAndRedirect(getAllUrlParameters(), redirectUrl).finally(() => { enviando = false; });
+    a.addEventListener('click', () => {
+      const origem = a.dataset.entrada || 'nao_identificada';
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'clique_entrada_canal', origem });
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', { expert: CONFIG.expert, content_name: 'grupo_casino', content_category: origem });
+      }
+      sendTelemetry();
+      // SEM preventDefault e SEM await: o Telegram abre imediatamente.
     });
   });
+
+  /* ---- O CTA fixo só entra quando o botão original do hero sai da tela ---- */
+  const heroCta = document.getElementById('heroCta');
   const sticky = document.getElementById('sticky');
-  new IntersectionObserver(([e]) =>
-    sticky.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)
-  ).observe(document.getElementById('main-cta'));
+  if ('IntersectionObserver' in window && heroCta && sticky) {
+    const io = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      const visivel = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      sticky.classList.toggle('is-visible', visivel);
+      sticky.setAttribute('aria-hidden', visivel ? 'false' : 'true');
+      const stickyLink = sticky.querySelector('a');
+      if (stickyLink) stickyLink.tabIndex = visivel ? 0 : -1;
+    }, { threshold: 0 });
+    io.observe(heroCta);
+  }
 })();
 </script>
 <script>
+/* ===== Roteador de link existente (zentrix) — preservado da landing anterior =====
+   Atualiza todos os .js-entrada, inclusive se o link final for de bot e não t.me/+. */
 (function () {
-  var BOTOES = 'a[href^="https://t.me/+"], a.btn-telegram';
+  var BOTOES = '.js-entrada, a.btn-telegram';
   function cookie(nome) {
     var m = document.cookie.match("(?:^|; )" + nome + "=([^;]*)");
     return m ? decodeURIComponent(m[1]) : "";

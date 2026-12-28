@@ -10,7 +10,7 @@
 <meta property="og:title" content="Roberto te abre su canal | Mira cómo vive por dentro">
 <meta property="og:description" content="Trabajas todo el mes. ¿Y el dinero nunca te alcanza? Mira mi vida por dentro y entra a mi canal.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120813'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ffd147'/%3E%3Cpath d='M17 33h30M32 17v30' stroke='%23120813' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/roberto-abertura.3e346dbd.webp" imagesrcset="img/roberto-abertura-420.6c1a8fa7.webp 420w,img/roberto-abertura.3e346dbd.webp 720w" imagesizes="(max-width:899px) calc(100vw - 28px), 500px" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/abre-tigre.7ee7cfc6.webp" type="image/webp" fetchpriority="high">
 <style>
 /* ============================================================
    PROTÓTIPO MOBILE-FIRST — LANDING ROBERTO / FLUJO FTD
@@ -148,6 +148,51 @@ h2 em{font-style:normal;color:var(--gold)}
 .photo-card.party{height:clamp(156px,22svh,205px)}
 .photo-card.party img{object-position:50% 38%}
 .proof .cta{margin-top:16px}
+
+/* ---------- JUEGOS ---------- */
+.open-fan{position:relative;height:clamp(178px,25svh,196px);display:flex;justify-content:center;align-items:flex-start;gap:5px;padding:16px 7px 0;background:radial-gradient(70% 90% at 50% 40%,rgba(255,176,33,.34),transparent 75%)}
+.open-fan img{flex:1 1 0;min-width:0;width:0;height:auto;border-radius:16px;border:1px solid rgba(255,209,71,.6);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.open-fan img:nth-child(1){transform:rotate(-3deg) translateY(9px)}
+.open-fan img:nth-child(2){order:3;transform:rotate(3deg) translateY(9px)}
+.open-fan img:nth-child(3){order:2;z-index:2;flex-grow:1.12}
+.open-card .hero-copy{margin-top:-34px;z-index:3;background:linear-gradient(180deg,rgba(29,13,26,0) 0%,#1d0d1a 34px,#1d0d1a 100%);padding-top:34px}
+.open-card .cta,.story .cta{font-size:clamp(.84rem,3.7vw,1.05rem);padding-inline:12px;gap:8px}
+.open-note{margin:0 0 7px;color:var(--muted);font-size:.72rem;line-height:1.4}
+.games-first{padding-top:34px}
+.games-round{margin-top:16px}
+.story .hero-copy h2{margin:0;font-size:clamp(1.62rem,7.35vw,2.3rem);line-height:1.03;letter-spacing:-.035em}
+.story .hero-copy h2 span{display:block;margin-top:3px;color:var(--gold)}
+.story .cta{margin-top:16px}
+.games-cast{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:20px 0 0;padding:0;list-style:none}
+.games-cast li{text-align:center}
+.games-cast img{display:block;width:100%;height:auto;border-radius:27%;box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 26px rgba(255,176,33,.16)}
+.games-cast span{display:block;margin-top:7px;color:#fff;font-size:.8rem;font-weight:750}
+.games-sub{margin:30px 0 0;font-family:var(--display);font-size:1.2rem;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;color:#fff}
+.games-sub em{font-style:normal;color:var(--gold)}
+.games-note{margin:9px 0 0;color:var(--muted);font-size:.76rem;line-height:1.5}
+.games-round{padding:12px 12px 18px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(155deg,#2c1627 0%,#190b17 72%);box-shadow:0 20px 48px rgba(0,0,0,.24)}
+.games-wins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.games-wins figure{margin:0;overflow:hidden;border-radius:16px;border:1px solid rgba(255,209,71,.34);background:#1d0d1a}
+.games-wins img{display:block;width:100%;height:auto}
+.games-wins img{height:auto;aspect-ratio:4/5.6;object-fit:cover;object-position:50% 8%}
+.games figcaption{padding:8px 10px;color:#ffe7a5;font-size:.72rem;font-weight:750}
+.games-doubt{margin:17px 4px 0;font-family:var(--display);font-size:1.3rem;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;color:var(--gold)}
+.games-answer{margin:8px 4px 0;color:#f5e8e5;font-size:.98rem;line-height:1.52}
+.games-answer strong{color:#fff}
+.games .cta{margin-top:15px}
+@media(min-width:900px){
+  .games-cast{grid-template-columns:repeat(6,1fr);gap:18px;margin-top:28px}
+  .games-sub{font-size:1.6rem;margin-top:40px}
+  .hero-card.open-card{align-items:center;min-height:440px}
+  .open-fan{height:auto;padding:30px 10px 40px}
+  .open-card .hero-copy{margin:0;padding:44px 48px 42px;background:none}
+  .story .hero-copy h2{font-size:clamp(2.2rem,3.4vw,3rem)}
+  .story .cta{max-width:440px}
+  .games-round{display:grid;grid-template-columns:1fr 1fr;column-gap:34px;padding:22px;align-content:center}
+  .games-round .games-wins{grid-row:1/span 5}
+  .games-round .games-doubt{font-size:1.9rem;align-self:end}
+  .games figcaption{font-size:.84rem;padding:10px 14px}
+}
 
 /* ---------- CRENÇA / HISTÓRIA ---------- */
 .belief-card{position:relative;overflow:hidden;padding:25px 20px 23px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(150deg,#2a1427 0%,#1a0b18 72%);box-shadow:0 20px 48px rgba(0,0,0,.24)}
@@ -324,14 +369,16 @@ footer{margin-top:48px;padding:28px 0 calc(34px + env(safe-area-inset-bottom));b
       <span class="age" aria-label="Solo mayores de 18 años">+18</span>
     </div>
 
-    <div class="hero-card">
-      <figure class="hero-photo">
-        <img src="img/roberto-abertura.3e346dbd.webp" srcset="img/roberto-abertura-420.6c1a8fa7.webp 420w, img/roberto-abertura.3e346dbd.webp 720w" sizes="(max-width:899px) calc(100vw - 28px), 500px" width="720" height="1088" alt="Roberto, con un auto deportivo rojo de noche" fetchpriority="high" decoding="async">
-      </figure>
+    <div class="hero-card open-card">
+      <div class="open-fan">
+        <img src="img/abre-pinata.1a52ad32.webp" width="280" height="364" decoding="async" alt="Pantalla de premio de Piñata Wins">
+        <img src="img/abre-ox.9e7b43da.webp" width="280" height="364" decoding="async" alt="Pantalla de premio de Fortune Ox">
+        <img src="img/abre-tigre.7ee7cfc6.webp" width="280" height="364" decoding="async" fetchpriority="high" alt="Pantalla de premio de Fortune Tiger">
+      </div>
       <div class="hero-copy">
-        <p class="kicker">Mi día a día real</p>
-        <h1>Trabajas todo el mes. <span>¿Y el dinero nunca te alcanza?</span></h1>
-        <p class="lead">Yo también llegué al final del mes con lo justo, viendo a otros disfrutar. Hoy vivo distinto: <strong>mi casa, mis carros, mis noches</strong>.</p>
+        <p class="open-note">Pantallas de ejemplo. Cada giro es azar.</p>
+        <h1>El tigre ruge. <span>Zeus responde.</span></h1>
+        <p class="lead">Se apagan las luces. Se enciende la pantalla. ¿Con quién te sientas esta noche?</p>
         <a class="cta cta-main js-entrada" id="heroCta" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="hero">
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
           <span>QUIERO ENTRAR A MI CANAL</span>
@@ -351,6 +398,58 @@ footer{margin-top:48px;padding:28px 0 calc(34px + env(safe-area-inset-bottom));b
 </header>
 
 <main id="conteudo">
+  <section class="games games-first" aria-label="Juegos">
+    <div class="shell">
+      <p class="eyebrow">Los juegos de mis noches</p>
+      <ul class="games-cast">
+        <li><img src="img/juego-tigre.54ce4af4.webp" width="300" height="305" loading="lazy" decoding="async" alt="Fortune Tiger"><span>Tigre</span></li>
+        <li><img src="img/juego-zeus.ef8e7a9e.webp" width="300" height="305" loading="lazy" decoding="async" alt="Zeus vs Typhon"><span>Zeus</span></li>
+        <li><img src="img/juego-conejo.7d3f1b92.webp" width="300" height="305" loading="lazy" decoding="async" alt="Fortune Rabbit"><span>Conejo</span></li>
+        <li><img src="img/juego-pinata.2f6c0f76.webp" width="300" height="305" loading="lazy" decoding="async" alt="Piñata Wins"><span>Piñata</span></li>
+        <li><img src="img/juego-garuda.186931b8.webp" width="300" height="305" loading="lazy" decoding="async" alt="Fortune Garuda 1000"><span>Garuda</span></li>
+        <li><img src="img/juego-ox.bebcf341.webp" width="300" height="305" loading="lazy" decoding="async" alt="Fortune Ox"><span>Toro</span></li>
+      </ul>
+      <h2 class="games-sub">Cuando la pantalla <em>explota.</em></h2>
+      <p class="games-note">Ejemplos de pantallas de premio de los juegos. No son resultados habituales: cada giro es azar.</p>
+      <div class="games-round">
+        <div class="games-wins">
+          <figure><img src="img/premio-snake.1477e61f.webp" width="390" height="676" loading="lazy" decoding="async" alt="Pantalla de premio de Fortune Snake"><figcaption>Fortune Snake</figcaption></figure>
+          <figure><img src="img/premio-pinata2.d3297603.webp" width="390" height="676" loading="lazy" decoding="async" alt="Pantalla de premio de Piñata Wins"><figcaption>Piñata Wins</figcaption></figure>
+        </div>
+        <h3 class="games-doubt">¿Nunca has jugado?</h3>
+        <p class="games-answer">Toca Iniciar y te llevo paso a paso: tu cuenta, mi canal y tu bono.</p>
+      <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="juegos_nunca_jugue">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+        <span>QUIERO ENTRAR A MI CANAL</span>
+        <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- card original do Roberto -->
+  <section class="story" aria-label="Roberto">
+    <div class="shell">
+    <div class="hero-card">
+      <figure class="hero-photo">
+        <img src="img/roberto-abertura.3e346dbd.webp" srcset="img/roberto-abertura-420.6c1a8fa7.webp 420w, img/roberto-abertura.3e346dbd.webp 720w" sizes="(max-width:899px) calc(100vw - 28px), 500px" width="720" height="1088" alt="Roberto, con un auto deportivo rojo de noche" loading="lazy" decoding="async">
+      </figure>
+      <div class="hero-copy">
+        <p class="kicker">Mi día a día real</p>
+        <h2>Trabajas todo el mes. <span>¿Y el dinero nunca te alcanza?</span></h2>
+        <p class="lead">Yo también llegué al final del mes con lo justo, viendo a otros disfrutar. Hoy vivo distinto: <strong>mi casa, mis carros, mis noches</strong>.</p>
+        <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="historia">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+          <span>QUIERO ENTRAR A MI CANAL</span>
+          <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="micro">Se abre Telegram. Para desbloquear mi canal, te pediré crear tu cuenta. <strong>Solo mayores de 18 años.</strong></p>
+      </div>
+    </div>
+
+    </div>
+  </section>
+
   <!-- ================= ESPELHO DA DOR ================= -->
   <section class="pain" aria-labelledby="dolor-titulo">
     <div class="narrow">
@@ -484,6 +583,25 @@ footer{margin-top:48px;padding:28px 0 calc(34px + env(safe-area-inset-bottom));b
     </div>
   </section>
 
+  <section class="games " aria-label="Juegos: segunda ronda">
+    <div class="shell">
+      <div class="games-round">
+        <div class="games-wins">
+          <figure><img src="img/premio-tigre2.2081ffc4.webp" width="390" height="676" loading="lazy" decoding="async" alt="Pantalla de premio de Fortune Tiger"><figcaption>Fortune Tiger</figcaption></figure>
+          <figure><img src="img/premio-ox.953d4c88.webp" width="390" height="676" loading="lazy" decoding="async" alt="Pantalla de premio de Fortune Ox"><figcaption>Fortune Ox</figcaption></figure>
+        </div>
+        <p class="games-note">Pantallas de ejemplo. Cada giro es azar.</p>
+        <h3 class="games-doubt">¿Y si no gano?</h3>
+        <p class="games-answer">Puede pasar. Aquí nadie te promete un premio. Tu <strong>100% de bono</strong> en el primer depósito mínimo llega ganes o no.</p>
+      <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="juegos_si_no_gano">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+        <span>QUIERO ENTRAR A MI CANAL</span>
+        <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= FAQ ================= -->
   <section class="faq" aria-labelledby="faq-titulo">
     <div class="narrow">
@@ -495,6 +613,25 @@ footer{margin-top:48px;padding:28px 0 calc(34px + env(safe-area-inset-bottom));b
         <details name="faq"><summary>¿El bono garantiza ganancias?</summary><p>No. Es una ventaja, no una garantía de ganancias. Juega solo dinero que puedas perder.</p></details>
         <details name="faq"><summary>¿Quién entra al sorteo de regalos?</summary><p>Quienes hayan creado su cuenta y hecho su primer depósito.</p></details>
         <details name="faq"><summary>¿Puedo entrar si ya tengo mi cuenta?</summary><p>Sí. Al iniciar la conversación, indícalo para que Roberto te muestre el siguiente paso.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="games " aria-label="Juegos: última ronda">
+    <div class="shell">
+      <div class="games-round">
+        <div class="games-wins">
+          <figure><img src="img/premio-tigre.01b3c019.webp" width="390" height="676" loading="lazy" decoding="async" alt="Pantalla de premio de Fortune Tiger"><figcaption>Fortune Tiger</figcaption></figure>
+          <figure><img src="img/premio-pinata.012e36a2.webp" width="390" height="676" loading="lazy" decoding="async" alt="Pantalla de premio de Piñata Wins"><figcaption>Piñata Wins</figcaption></figure>
+        </div>
+        <p class="games-note">Pantallas de ejemplo. Cada giro es azar.</p>
+        <h3 class="games-doubt">¿Todavía lo estás pensando?</h3>
+        <p class="games-answer">Entra y mira por dentro. Crear tu cuenta abre mi canal. Depositar lo decides tú.</p>
+      <a class="cta js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="juegos_lo_pienso">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 3.6 18.4 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5 13.1l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2c.9-.3 1.7.2 1.6 1.6Z"/></svg>
+        <span>QUIERO ENTRAR A MI CANAL</span>
+        <svg class="arrow" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
       </div>
     </div>
   </section>

@@ -826,5 +826,75 @@ const CONFIG = {
     .catch(function () {});
 })();
 </script>
+<script>
+/* ===== Microsoft Clarity: até onde o lead chega e qual parte gera o clique =====
+   Independente do Pixel, do webhook e do Zentrix: se falhar, nada mais é afetado.
+   Eventos: viu_<parte> e clique_<parte>, com o mesmo nome do data-entrada do botão.
+   Botão fixo: clique_fixo + clique_fixo_em_<parte que estava na tela>. */
+(function () {
+  // Se a URL trouxer dado de contato, a visita não é gravada
+  var url = new URLSearchParams(location.search);
+  if (['phone', 'telefone', 'telefono', 'email'].some(function (k) { return url.has(k); })) return;
+
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "100be9ai8dy");
+
+  function evento(nome) { try { window.clarity('event', nome); } catch (e) {} }
+
+  var semBotao = { belief: 'crenca', faq: 'duvidas' };
+  var partes = Array.prototype.map.call(
+    document.querySelectorAll('header, main > section, footer'),
+    function (el) {
+      var botao = el.querySelector('.js-entrada');
+      var nome = botao ? botao.dataset.entrada
+        : el.tagName === 'FOOTER' ? 'rodape' : (semBotao[el.classList[0]] || el.classList[0]);
+      return { el: el, nome: nome, visto: false, timer: null };
+    });
+
+  function parteNaTela() {
+    var meio = window.innerHeight / 2;
+    var atual = partes.filter(function (p) {
+      var r = p.el.getBoundingClientRect();
+      return r.top <= meio && r.bottom > meio;
+    })[0];
+    return atual ? atual.nome : 'nao_identificada';
+  }
+
+  // "Viu" = a parte ocupou metade da tela (ou metade dela apareceu) por 1 segundo
+  if ('IntersectionObserver' in window) {
+    var degraus = [];
+    for (var i = 0; i <= 20; i++) degraus.push(i / 20);
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        var p = partes.filter(function (x) { return x.el === e.target; })[0];
+        if (!p || p.visto) return;
+        var naTela = e.isIntersecting &&
+          (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= window.innerHeight * 0.5);
+        if (naTela && !p.timer) {
+          p.timer = setTimeout(function () {
+            p.visto = true; io.unobserve(p.el); evento('viu_' + p.nome);
+          }, 1000);
+        } else if (!naTela && p.timer) {
+          clearTimeout(p.timer); p.timer = null;
+        }
+      });
+    }, { threshold: degraus });
+    partes.forEach(function (p) { io.observe(p.el); });
+  }
+
+  document.querySelectorAll('.js-entrada').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var origem = a.dataset.entrada || 'nao_identificada';
+      evento('clique_canal');
+      evento('clique_' + origem);
+      if (origem === 'fixo') evento('clique_fixo_em_' + parteNaTela());
+      try { window.clarity('upgrade', 'clique_canal'); } catch (e) {}
+    });
+  });
+})();
+</script>
 </body>
 </html>

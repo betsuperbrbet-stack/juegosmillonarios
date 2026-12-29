@@ -100,13 +100,14 @@ h1 span{display:block;margin-top:3px;color:var(--gold)}
 .micro{margin:10px auto 0;max-width:352px;color:#cebac2;font-size:.76rem;line-height:1.45;text-align:center}
 .micro strong{color:#fff;font-weight:700;white-space:nowrap}
 
-.offer-peek{display:flex;align-items:center;gap:11px;margin:10px 4px 0;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(115deg,#2d1823 0%,#3a280f 100%);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.offer-peek{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:11px;margin:10px 4px 0;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(115deg,#2d1823 0%,#3a280f 100%);box-shadow:0 10px 26px rgba(0,0,0,.18)}
 .offer-peek .pct{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:66px;padding-right:10px;border-right:1px solid rgba(255,209,71,.25);line-height:1}
 .offer-peek .pct b{font-family:var(--display);font-size:1.35rem;letter-spacing:-.05em;color:var(--gold)}
 .offer-peek .pct span{margin-top:3px;font-size:.49rem;font-weight:800;letter-spacing:.11em;color:#ffe6a2}
 .offer-peek p{margin:0;color:#ffecb7;font-size:.68rem;line-height:1.34;font-weight:800;letter-spacing:.055em}
 .offer-peek p small{display:block;margin-top:3px;color:#e4d0ae;font-size:.68rem;font-weight:500;letter-spacing:0}
-.offer-peek .down{margin-left:auto;flex:none;color:var(--gold);width:20px;height:20px;opacity:.9}
+.offer-peek .down{margin-left:auto;flex:none;color:var(--gold);width:20px;height:20px;opacity:.9;transform:rotate(-90deg)}
+.offer-peek:active{transform:scale(.985)}
 
 /* ---------- TIPOGRAFIA DAS SEÇÕES ---------- */
 main{display:block}
@@ -387,12 +388,12 @@ footer{margin-top:48px;padding:28px 0 calc(34px + env(safe-area-inset-bottom));b
       </div>
     </div>
 
-    <!-- prévia honesta da oferta: reforça valor, mas não compete como segundo botão -->
-    <div class="offer-peek" aria-label="Bono del 100% en tu primer depósito mínimo y participación en el sorteo de regalos">
+    <!-- prévia da oferta: clicável, leva ao canal (data-entrada="bono") -->
+    <a class="offer-peek js-entrada" href="https://t.me/+lM7jtJzOi20zNjZh" data-entrada="bono" aria-label="Bono del 100% en tu primer depósito mínimo y participación en el sorteo de regalos">
       <span class="pct"><b>100%</b><span>DE BONO</span></span>
       <p>EN TU PRIMER DEPÓSITO MÍNIMO<small>+ participación en el sorteo de regalos</small></p>
       <svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
+    </a>
   </div>
 </header>
 
